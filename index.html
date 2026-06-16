@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 9: The World of News - Class 14</title>
+    <style>
+        :root {
+            /* Color Palette */
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+            
+            --blue-600: #2563eb;
+            --blue-500: #3b82f6;
+            --blue-100: #dbeafe;
+            
+            --emerald-600: #059669;
+            --emerald-500: #10b981;
+            --emerald-400: #34d399;
+            --emerald-100: #d1fae5;
+            
+            --amber-500: #f59e0b;
+            --amber-400: #fbbf24;
+            --amber-100: #fef3c7;
+
+            --coral-600: #e11d48;
+            --coral-500: #f43f5e;
+            --coral-100: #ffe4e6;
+            
+            --text-main: #334155;
+            --text-light: #64748b;
+            
+            /* Spacing & Borders */
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            
+            /* Typography */
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--slate-100);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--slate-900), var(--slate-800));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-bottom: 5px solid var(--blue-500);
+        }
+
+        .header-title h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .header-title .badge {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.2);
+            color: #93c5fd;
+            border: 1px solid var(--blue-500);
+            padding: 0.25rem 1rem;
+            border-radius: 99px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .header-info-container {
+            max-width: 900px;
+            margin: 2rem auto 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            text-align: left;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+        }
+
+        .info-card h3 {
+            color: var(--emerald-400);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-card ul {
+            list-style: none;
+            color: var(--slate-200);
+            font-size: 0.95rem;
+        }
+        .info-card li { margin-bottom: 0.5rem; }
+        .info-card li::before {
+            content: "•";
+            color: var(--blue-400);
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+
+        .tab-nav-container {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .tab-nav {
+            display: flex;
+            gap: 0.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tab-btn {
+            background: var(--slate-100);
+            border: 1px solid var(--slate-200);
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-weight: 600;
+            color: var(--slate-600);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+        }
+
+        .tab-btn:hover { background: var(--slate-200); }
+        .tab-btn.active {
+            background: var(--blue-600);
+            color: white;
+            border-color: var(--blue-600);
+            box-shadow: var(--shadow-md);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            color: var(--slate-900);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--slate-100);
+        }
+
+        .book-ref {
+            display: flex;
+            flex-direction: column;
+            border-left: 4px solid var(--blue-500);
+            background: var(--slate-50);
+            padding: 1.5rem;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin-bottom: 2rem;
+        }
+
+        .book-badge {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--blue-600);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .btn-primary {
+            background: var(--blue-600);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            justify-content: center;
+        }
+        .btn-primary:hover { background: var(--blue-500); }
+
+        .btn-action {
+            background: var(--emerald-500);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: var(--radius-md);
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+            box-shadow: var(--shadow-md);
+        }
+        .btn-action:active { transform: scale(0.98); }
+        .btn-action:hover { background: var(--emerald-400); }
+
+        .external-link-card {
+            background: linear-gradient(135deg, var(--slate-900), var(--slate-800));
+            color: white;
+            padding: 2.5rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            margin: 2rem 0;
+            border: 1px solid var(--slate-700);
+        }
+        
+        .external-link-card h3 {
+            color: var(--amber-400);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .emoji-slot {
+            font-size: 4rem;
+            background: var(--slate-100);
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--slate-200);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .story-phrase-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .phrase-box {
+            background: var(--blue-50);
+            border-left: 4px solid var(--blue-400);
+            padding: 1rem;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        }
+
+        .phrase-box strong { color: var(--blue-800); display: block; margin-bottom: 0.5rem;}
+        .phrase-box ul { list-style: none; color: var(--slate-700); font-size: 0.95rem;}
+        .phrase-box li { margin-bottom: 0.25rem; }
+
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .checklist-item {
+            background: var(--slate-50);
+            padding: 1rem;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .checklist-item select, .checklist-item input {
+            padding: 0.5rem;
+            border: 1px solid var(--slate-300);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+        }
+        
+        .quiz-grid { display: grid; gap: 1rem; }
+        .quiz-item { 
+            display: grid; 
+            grid-template-columns: auto 1fr; 
+            align-items: center; 
+            gap: 1rem; 
+            background: var(--slate-50); 
+            padding: 1rem; 
+            border-radius: var(--radius-sm); 
+            border: 1px solid var(--slate-200); 
+        }
+        .quiz-item select, .quiz-item input { 
+            padding: 0.5rem; 
+            border: 1px solid var(--slate-300); 
+            border-radius: var(--radius-sm); 
+            font-family: inherit; 
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="header-title">
+                <span class="badge">Level: Pre-Independent 3</span>
+                <h1>The Press Project & Field Listening</h1>
+                <p>Class 14 — Unit 9</p>
+            </div>
+            <div class="header-info-container">
+                <div class="info-card">
+                    <h3>📋 Agenda</h3>
+                    <ul>
+                        <li>Warm-Up: The Emoji Storyteller</li>
+                        <li>Main Task: The Press Project</li>
+                        <li>Group Challenge: Field Listening</li>
+                        <li>Individual Challenge: Dictation</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>🎯 Objectives</h3>
+                    <ul>
+                        <li>Practice spontaneous fluency</li>
+                        <li>Draft & publish a digital news story</li>
+                        <li>Extract meaning from authentic audio</li>
+                        <li>Improve accuracy through dictation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="tab-nav-container">
+        <nav class="tab-nav">
+            <button class="tab-btn active" onclick="switchTab('tab1')">1. Warm Up</button>
+            <button class="tab-btn" onclick="switchTab('tab2')" style="background: var(--blue-100); color: var(--blue-800); font-weight: bold; border-color: var(--blue-300);">2. The Press Project</button>
+            <button class="tab-btn" onclick="switchTab('tab3')">3. Group Listening</button>
+            <button class="tab-btn" onclick="switchTab('tab4')">4. Dictation Lab</button>
+        </nav>
+    </div>
+
+    <main>
+        <section id="tab1" class="tab-content active">
+            <div class="card">
+                <div class="book-ref">
+                    <span class="book-badge">🎲 Class Activation: The Emoji Storyteller</span>
+                    <p class="instruction-text" style="margin-bottom: 0;">Let's step away from the serious news for a moment. We are going to practice spontaneous fluency with a fun storytelling game!</p>
+                </div>
+
+                <h2 class="section-title">The Random Story Generator</h2>
+                <p style="margin-bottom: 2rem;">Click the button below to generate 3 random emojis. You have 30 seconds to invent a short, funny story that includes all three items! Use the phrases below to help you sound natural.</p>
+
+                <div style="text-align: center; margin-bottom: 2.5rem; background: var(--slate-800); padding: 3rem 2rem; border-radius: var(--radius-md);">
+                    <div style="display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 2rem;">
+                        <div class="emoji-slot" id="emoji1">❓</div>
+                        <div class="emoji-slot" id="emoji2">❓</div>
+                        <div class="emoji-slot" id="emoji3">❓</div>
+                    </div>
+                    <button class="btn-action" onclick="rollEmojis()">🎲 Roll the Dice!</button>
+                </div>
+
+                <h2 class="section-title">🧰 Storytelling Phrase Bank</h2>
+                <p style="color: var(--slate-600); margin-bottom: 1rem;">Don't start with "One day I went...". Use these native-sounding phrases to make your story sound better!</p>
+                
+                <div class="story-phrase-grid">
+                    <div class="phrase-box">
+                        <strong>1. The Hook (Start strong)</strong>
+                        <ul>
+                            <li>"You'll never believe what happened..."</li>
+                            <li>"Did I ever tell you about the time..."</li>
+                            <li>"This one time, I was..."</li>
+                        </ul>
+                    </div>
+                    <div class="phrase-box">
+                        <strong>2. Building Suspense</strong>
+                        <ul>
+                            <li>"All of a sudden..."</li>
+                            <li>"Without any warning..."</li>
+                            <li>"Right in the middle of..."</li>
+                        </ul>
+                    </div>
+                    <div class="phrase-box">
+                        <strong>3. Twists & Reactions</strong>
+                        <ul>
+                            <li>"To my complete surprise..."</li>
+                            <li>"It turned out that..."</li>
+                            <li>"I couldn't believe my eyes when..."</li>
+                        </ul>
+                    </div>
+                    <div class="phrase-box">
+                        <strong>4. The Wrap-Up (Conclusion)</strong>
+                        <ul>
+                            <li>"Long story short..."</li>
+                            <li>"In the end, it was..."</li>
+                            <li>"And that's why I never..."</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab2" class="tab-content">
+            <div class="card">
+                <div class="book-ref" style="border-left-color: var(--amber-500);">
+                    <span class="book-badge" style="color: var(--amber-600);">🚀 Main Mission: Individual Project</span>
+                    <p class="instruction-text" style="font-weight: bold; color: var(--slate-900);">You are a journalist. You found a real news story — now you will report it to the world.</p>
+                </div>
+
+                <h2 class="section-title">The Press Project Portal</h2>
+                <p style="margin-bottom: 1.5rem; font-size: 1.05rem;">Today, you will use a special AI reporting tool to build and publish your story. Open the tool using the link below and follow the 4 steps.</p>
+
+                <div class="checklist-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 2rem;">
+                    <div class="checklist-item" style="border-color: var(--blue-200); background: var(--blue-50);">
+                        <strong style="color: var(--blue-700);">Step 1: Set Up</strong>
+                        <span style="font-size: 0.9rem; color: var(--slate-700);">Name your portal, brand it, and make it yours.</span>
+                    </div>
+                    <div class="checklist-item" style="border-color: var(--blue-200); background: var(--blue-50);">
+                        <strong style="color: var(--blue-700);">Step 2: Plan your Story</strong>
+                        <span style="font-size: 0.9rem; color: var(--slate-700);">Fill in the 5 W's (Who, What, When, Where, Why) and your headline.</span>
+                    </div>
+                    <div class="checklist-item" style="border-color: var(--blue-200); background: var(--blue-50);">
+                        <strong style="color: var(--blue-700);">Step 3: Write your Article</strong>
+                        <span style="font-size: 0.9rem; color: var(--slate-700);">Write 120 to 200 words, strictly in your own words.</span>
+                    </div>
+                    <div class="checklist-item" style="border-color: var(--emerald-200); background: var(--emerald-50);">
+                        <strong style="color: var(--emerald-700);">Step 4: Publish!</strong>
+                        <span style="font-size: 0.9rem; color: var(--slate-700);">Click publish to generate and view your finished newspaper front page.</span>
+                    </div>
+                </div>
+
+                <div style="background: #fffbeb; border: 1px solid #fcd34d; padding: 1.5rem; border-radius: var(--radius-sm); margin-bottom: 2rem; display: flex; gap: 1rem; align-items: flex-start;">
+                    <span style="font-size: 1.5rem;">⚠️</span>
+                    <div>
+                        <strong style="color: var(--amber-700);">Important Note about the "Ideas Assistant"</strong>
+                        <p style="font-size: 0.95rem; margin-top: 0.5rem; color: var(--slate-800);">The tool has an AI assistant built in. It can help you with vocabulary, grammar tips, or ideas if you get stuck—<strong>but it will NOT write the article for you.</strong> You must do the writing!</p>
+                    </div>
+                </div>
+
+                <div class="external-link-card">
+                    <h3>🗞️ Open Your Reporting Portal</h3>
+                    <p style="margin-bottom: 2rem; color: var(--slate-300);">Click below to open the Claude Interactive Artifact. Work individually to complete your publication.</p>
+                    <a href="https://claude.ai/public/artifacts/506327b3-5348-49d6-afc5-51918bda3345" target="_blank" class="btn-action" style="text-decoration: none; display: inline-block;">Launch Press Project Tool ➔</a>
+                </div>
+
+                <hr style="margin: 3rem 0; border: none; border-top: 1px solid var(--slate-200);">
+
+                <h2 class="section-title">The Newsroom Presentation</h2>
+                <p style="margin-bottom: 1.5rem;">When everyone is finished, you will present your published "Front Page" to the class. Use these phrases to sound like a professional Editor-in-Chief.</p>
+
+                <div style="background: var(--slate-50); border-left: 4px solid var(--emerald-500); padding: 1.5rem; border-radius: 0 var(--radius-md) var(--radius-md) 0;">
+                    <ul style="list-style: none; color: var(--slate-800); line-height: 1.8;">
+                        <li>🎤 <strong>"The name of my publication is..."</strong></li>
+                        <li>🎤 <strong>"The headline I chose for today is..."</strong></li>
+                        <li>🎤 <strong>"This story is about..."</strong> <em>(Give a quick 2-sentence summary)</em></li>
+                        <li>🎤 <strong>"The most interesting detail I found was..."</strong></li>
+                        <li>🎤 <strong>"I believe this story must be true / might be exaggerated because..."</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab3" class="tab-content">
+            <div class="card">
+                <div class="book-ref" style="border-left-color: var(--blue-500);">
+                    <span class="book-badge" style="color: var(--blue-600);">🎧 Field Listening: Group Challenge</span>
+                    <p class="instruction-text" style="font-weight: bold; margin-bottom: 0;">We are going to practice extracting information from authentic news audio. You will do this in teams.</p>
+                </div>
+
+                <h2 class="section-title">Step 1: Assign Roles</h2>
+                <p style="margin-bottom: 1.5rem;">Before you click the link, decide who in your group will be responsible for the following jobs during the listening exercise.</p>
+                
+                <div class="checklist-grid" style="margin-bottom: 2rem;">
+                    <div class="checklist-item">
+                        <strong>✍️ The Note Taker:</strong>
+                        <span style="font-size: 0.85rem; color: var(--slate-600);">Writes down the main idea.</span>
+                        <input type="text" placeholder="Student Name">
+                    </div>
+                    <div class="checklist-item">
+                        <strong>🔍 Vocab Catcher:</strong>
+                        <span style="font-size: 0.85rem; color: var(--slate-600);">Listens for 3 new/hard words.</span>
+                        <input type="text" placeholder="Student Name">
+                    </div>
+                    <div class="checklist-item">
+                        <strong>⏱️ Timekeeper:</strong>
+                        <span style="font-size: 0.85rem; color: var(--slate-600);">Controls the audio pauses.</span>
+                        <input type="text" placeholder="Student Name">
+                    </div>
+                </div>
+
+                <h2 class="section-title">Step 2: Enter the Lab</h2>
+                <div class="external-link-card" style="background: linear-gradient(135deg, var(--blue-900), var(--blue-800)); border-color: var(--blue-600);">
+                    <h3 style="color: white;">English4Real Practice</h3>
+                    <p style="margin-bottom: 2rem; color: var(--blue-100);">Complete the series of listening activities on this site together as a group.</p>
+                    <a href="https://english4real.com/practice/b1_l1-t-news.html" target="_blank" class="btn-action" style="background: white; color: var(--blue-900); text-decoration: none; display: inline-block;">Open Group Listening Task ➔</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab4" class="tab-content">
+            <div class="card">
+                <div class="book-ref" style="border-left-color: var(--coral-500);">
+                    <span class="book-badge" style="color: var(--coral-600);">✍️ Accuracy Challenge: Individual Dictation</span>
+                    <p class="instruction-text" style="font-weight: bold; margin-bottom: 0;">Dictation is one of the best ways to improve your ear and your grammar simultaneously. This is a solo mission!</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; margin-bottom: 2rem;">
+                    <div>
+                        <div style="background: var(--slate-50); border: 1px solid var(--slate-200); padding: 1.5rem; border-radius: var(--radius-md);">
+                            <h4 style="color: var(--blue-600); margin-bottom: 1rem;">🛡️ Dictation Survival Guide</h4>
+                            <ul style="list-style: none; font-size: 0.9rem; line-height: 1.6; color: var(--slate-700);">
+                                <li style="margin-bottom: 0.5rem;"><strong>1. Listen First:</strong> Do not write during the first play. Just try to understand the context.</li>
+                                <li style="margin-bottom: 0.5rem;"><strong>2. Chunk It:</strong> Pause the audio every 4-5 words. Don't try to remember whole sentences.</li>
+                                <li style="margin-bottom: 0.5rem;"><strong>3. Guess the Grammar:</strong> If you didn't hear a word clearly, use your grammar knowledge (e.g., "It <em>must be</em> true").</li>
+                                <li><strong>4. Don't Panic:</strong> It's okay to miss words!</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="external-link-card" style="margin: 0; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(135deg, var(--slate-800), var(--slate-700)); border-color: var(--slate-600);">
+                            <h3 style="color: white;">Daily Dictation: News</h3>
+                            <p style="margin-bottom: 2rem; color: var(--slate-200);">Choose <strong>one</strong> short news story from this site and complete the dictation exercise.</p>
+                            <a href="https://dailydictation.com/exercises/news" target="_blank" class="btn-action" style="background: var(--blue-500); text-decoration: none; display: inline-block;">Start Solo Dictation ➔</a>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="margin: 3rem 0; border: none; border-top: 1px solid var(--slate-200);">
+
+                <h2 class="section-title">Post-Dictation Reflection</h2>
+                <p style="margin-bottom: 1rem;">After you finish on the website and check your answers, come back here and be honest! How did you do?</p>
+                
+                <div class="quiz-grid" style="max-width: 600px;">
+                    <div class="quiz-item">
+                        <span><strong>Spelling:</strong> Did you make many spelling mistakes?</span>
+                        <select>
+                            <option>Perfect!</option>
+                            <option>A few mistakes</option>
+                            <option>Many mistakes</option>
+                        </select>
+                    </div>
+                    <div class="quiz-item">
+                        <span><strong>Missed Words:</strong> Which words were hardest to hear?</span>
+                        <select>
+                            <option>Small grammar words (a, the, in, on)</option>
+                            <option>Fast verbs (would've, could've)</option>
+                            <option>Big vocabulary words</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // === Tab Navigation ===
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // === Emoji Storyteller Logic ===
+        const emojis = [
+            "👽", "🍕", "🚲", "👻", "🌮", "🚀", "🦖", "🎸", "📱", "🐒", 
+            "🎩", "☂️", "🌋", "🍩", "⏰", "🚁", "🦀", "💎", "🧸", "🔑",
+            "🥶", "🤡", "🦄", "🍔", "🚦", "💣", "🛒", "🧲", "🔮", "🩹"
+        ];
+
+        function rollEmojis() {
+            // Pick 3 random, unique emojis
+            let shuffled = [...emojis].sort(() => 0.5 - Math.random());
+            let selected = shuffled.slice(0, 3);
+            
+            // Add a little pop animation class
+            const slots = [document.getElementById('emoji1'), document.getElementById('emoji2'), document.getElementById('emoji3')];
+            
+            slots.forEach((slot, index) => {
+                slot.style.transform = "scale(0.8)";
+                slot.style.opacity = "0.5";
+                
+                setTimeout(() => {
+                    slot.innerText = selected[index];
+                    slot.style.transform = "scale(1.1)";
+                    slot.style.opacity = "1";
+                    
+                    setTimeout(() => {
+                        slot.style.transform = "scale(1)";
+                    }, 150);
+                }, 200 + (index * 150)); // Stagger the reveal slightly
+            });
+        }
+    </script>
+</body>
+</html>
